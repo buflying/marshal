@@ -49,7 +49,7 @@ export class PrescriptionBundle extends BundelMain implements ResourceMaster {
       id: options.id,
       meta: {
         versionId: "1",
-        lastUpdated: "2020-07-09T15:32:26.605+05:30",
+        lastUpdated: new Date().toISOString(),
         profile: [
           "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DocumentBundle",
         ],
