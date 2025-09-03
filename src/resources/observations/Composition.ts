@@ -2,20 +2,24 @@ import { ResourceMaster } from "../../Interfaces"
 import { v4 as uuidv4 } from 'uuid'
 
 export const compositionTypeArrey = [
-    {type : "OPConsultRecord",
-    url : "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord",
-    code : "371530004",
-    text :  "Clinical consultation report"},
+    {
+        type: "OPConsultRecord",
+        url: "https://nrces.in/ndhm/fhir/r4/StructureDefinition/OPConsultRecord",
+        code: "371530004",
+        text: "Clinical consultation report"
+    },
 
-    {type : "DischargeSummaryRecord",
-    url : "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DischargeSummaryRecord",
-    code : "373942005",
-    text :  "Discharge summary"},
+    {
+        type: "DischargeSummaryRecord",
+        url: "https://nrces.in/ndhm/fhir/r4/StructureDefinition/DischargeSummaryRecord",
+        code: "373942005",
+        text: "Discharge summary"
+    },
 
 ] as const
 
 type compositionType = typeof compositionTypeArrey[number]
-export const compositionStatusArrey = ["preliminary" , "final" , "amended" , "entered-in-error"] as const
+export const compositionStatusArrey = ["preliminary", "final", "amended", "entered-in-error"] as const
 type compositionStatus = typeof compositionStatusArrey[number]
 
 
@@ -30,8 +34,8 @@ export interface COMPOSITOIN {
     practitionerName: string
     organizationId: string;
     organizationName: string
-    status : compositionStatus
-    type : compositionType
+    status: compositionStatus
+    type: compositionType
 
 }
 export class Composition implements ResourceMaster {
@@ -80,7 +84,7 @@ export class Composition implements ResourceMaster {
                     "display": options.practitionerName
                 }
             ],
-            "title":options.type.type,
+            "title": options.type.type,
             "custodian": {
                 "reference": `Organization/${options.organizationId}`,
                 "display": options.organizationName
@@ -89,7 +93,7 @@ export class Composition implements ResourceMaster {
 
         }
 
-
+        return body;
     }
     convertFhirToObject(options: any) {
         throw new Error("Method not implemented.")
